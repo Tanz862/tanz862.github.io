@@ -394,3 +394,69 @@ function closeOrderSuccess() {
   document.getElementById("orderSuccessPopup").style.display = "none";
 }
 </script>
+
+<!-- CAT-THEMED PROMOTIONAL POPUP -->
+<div id="promoPopup" class="promo-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="promoTitle">
+
+  <div class="promo-card">
+
+    <button class="promo-close"
+            type="button"
+            aria-label="Close promotion"
+            onclick="closePromoPopup()">
+      &times;
+    </button>
+
+    <div class="promo-cat">🐱</div>
+
+    <div class="promo-ribbon">
+      MEOW-VELOUS BUNDLE DEALS!
+    </div>
+
+    <p class="promo-kicker">
+      🇲🇾 A LITTLE TASTE OF SOUTHEAST ASIA
+    </p>
+
+    <h2 id="promoTitle">
+      BIG FLAVOUR. PAW-SOME SAVINGS!
+    </h2>
+
+    <p class="promo-copy">
+      Craving something special? Taste the bold aroma
+      of authentic <strong>Sarawak black pepper</strong>
+      with rich chocolate chips and buttery goodness.
+    </p>
+
+    <div class="promo-offer">
+      <span class="promo-offer-small">
+        SPECIAL BUNDLE OFFER
+      </span>
+
+      <strong>4 SMALL PACKS</strong>
+
+      <span class="promo-price">ONLY ¥100</span>
+
+      <span class="promo-note">
+        More to share. More to love!
+      </span>
+    </div>
+
+    <p class="promo-urgency">
+      🔥 Grab your deal and treat your taste buds today!
+    </p>
+
+    <button class="promo-cta"
+            type="button"
+            onclick="goToOrderFromPromo()">
+      🍪 GET YOUR COOKIES — ORDER NOW!
+    </button>
+
+    <p class="promo-foot">
+      Fresh flavour • Sarawak pepper • Delivered to your campus
+    </p>
+
+  </div>
+</div>
