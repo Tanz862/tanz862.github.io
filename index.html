@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -72,13 +71,13 @@
   <div class="card" id="order-section">
     <h2>🛒 Choose Your Pack & Bundle Deal</h2>
     <form id="orderForm">
+      <!-- Replace this with your own Web3Forms access key from your Web3Forms dashboard. -->
       <input type="hidden" name="access_key" value="5aed9cf4-e351-4f13-b734-4ecbc85375f1">
       <input type="hidden" name="subject" value="New Sarawak Pepper Cookie Order">
       <input type="hidden" name="from_name" value="Sarawak Pepper Cookies Website">
       <input type="hidden" name="Order_Total" id="order_total_input" value="¥0">
       <input type="hidden" name="Order_Summary" id="order_summary_input" value="">
 
-      <!-- UPDATED SMALL PACK PRICES -->
       <div class="pack-title">🍪 Small Pack — 150g (小包 150g)</div>
       <div class="tier"><span><strong>1 Pack (1包)</strong> — ¥45</span><input type="number" class="qty" data-label="Small 150g — 1 Pack" data-price="45" name="Small_1Pack" min="0" step="1" value="0"></div>
       <div class="tier"><span><strong>Packs Box (4包)</strong> — ¥100 <span class="badge">Save ¥80</span></span><input type="number" class="qty" data-label="Small 150g — 4 Packs Box" data-price="100" name="Small_4Packs" min="0" step="1" value="0"></div>
@@ -251,22 +250,112 @@
 
     calcTotal();
   </script>
-</body>
-</html>
+
+  
+<!-- CAT-THEMED PROMOTIONAL POPUP -->
+<div id="promoPopup" class="promo-overlay" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+  <div class="promo-card">
+    <button class="promo-close" type="button" aria-label="Close promotion" onclick="closePromoPopup()">&times;</button>
+    <div class="promo-cat">🐱</div>
+    <div class="promo-ribbon">MEOW-VELOUS BUNDLE DEALS!</div>
+    <p class="promo-kicker">🇲🇾 A LITTLE TASTE OF SOUTHEAST ASIA</p>
+    <h2 id="promoTitle">BIG FLAVOUR. PAW-SOME SAVINGS!</h2>
+    <p class="promo-copy">Craving something special? Taste the bold aroma of authentic <strong>Sarawak black pepper</strong> with rich chocolate chips and buttery goodness.</p>
+    <div class="promo-offer">
+      <span class="promo-offer-small">SPECIAL BUNDLE OFFER</span>
+      <strong>4 SMALL PACKS</strong>
+      <span class="promo-price">ONLY ¥100</span>
+      <span class="promo-note">More to share. More to love!</span>
+    </div>
+    <p class="promo-urgency">🔥 Grab your deal and treat your taste buds today!</p>
+    <button class="promo-cta" type="button" onclick="goToOrderFromPromo()">🍪 GET YOUR COOKIES — ORDER NOW!</button>
+    <p class="promo-foot">Fresh flavour • Sarawak pepper • Delivered to your campus</p>
+  </div>
+</div>
+
+<style>
+.promo-overlay{display:none;position:fixed;inset:0;z-index:100000;background:rgba(35,17,7,.38);padding:18px;align-items:center;justify-content:center;animation:promoFadeIn .25s ease}
+.promo-overlay.show{display:flex}
+.promo-card{position:relative;width:100%;max-width:430px;max-height:92vh;overflow-y:auto;text-align:center;padding:27px 22px 22px;border-radius:25px;color:#4a250e;border:4px solid #ffc56f;background:radial-gradient(circle at top,#fff7e8 0%,#ffe2b7 55%,#fffaf2 100%);box-shadow:0 0 0 5px rgba(255,255,255,.18),0 18px 60px rgba(0,0,0,.45);animation:promoPop .55s cubic-bezier(.2,.9,.25,1.2)}
+.promo-close{position:absolute;top:8px;right:13px;border:0;background:#fff;color:#6b3a1d;width:34px;height:34px;border-radius:50%;font-size:25px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.promo-cat{font-size:55px;line-height:1.1;display:inline-block;animation:promoCatBounce 1.2s ease-in-out infinite;filter:drop-shadow(0 4px 2px rgba(100,50,10,.15))}
+.promo-ribbon{display:inline-block;margin:8px auto 12px;padding:7px 15px;color:#fff;background:linear-gradient(90deg,#b54708,#e87918,#b54708);border-radius:99px;font-size:12px;font-weight:900;letter-spacing:.7px}
+.promo-kicker{margin:3px 0 6px;color:#8b4a20;font-size:11px;font-weight:800;letter-spacing:1.1px}
+.promo-card h2{color:#642f12;font-size:25px;line-height:1.15;margin:7px 0 10px;text-shadow:1px 2px 0 #ffcf8d}
+.promo-copy{margin:0 auto 15px;max-width:340px;font-size:14px;line-height:1.55}
+.promo-offer{display:flex;flex-direction:column;gap:3px;padding:13px 10px;border:2px dashed #c45b19;border-radius:16px;background:#fffaf1;box-shadow:inset 0 0 18px rgba(255,190,95,.25)}
+.promo-offer-small{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#a64b13}
+.promo-offer strong{font-size:18px}
+.promo-price{color:#c13c12;font-size:34px;line-height:1.1;font-weight:1000}
+.promo-note{font-size:12px;font-weight:700;color:#6d421f}
+.promo-urgency{margin:13px 0 10px;font-size:13px;font-weight:900;color:#9e3412}
+.promo-cta{width:100%;border:0;border-radius:13px;padding:15px 12px;color:#fff;background:linear-gradient(135deg,#713612,#b94e13,#713612);box-shadow:0 5px 0 #55260d,0 8px 18px rgba(110,48,12,.25);font-size:15px;font-weight:900;cursor:pointer}
+.promo-cta:hover{transform:translateY(-2px)}
+.promo-foot{margin:13px 0 0;font-size:10px;color:#80583a;font-weight:700}
+@keyframes promoFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes promoPop{from{opacity:0;transform:scale(.78) translateY(25px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes promoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes promoCatBounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(5deg)}}
+@keyframes promoPriceFlash{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.72;transform:scale(1.06)}}
+@keyframes promoCtaGlow{0%,100%{box-shadow:0 5px 0 #55260d,0 0 0 rgba(255,150,40,0)}50%{box-shadow:0 5px 0 #55260d,0 0 18px rgba(255,150,40,.75)}}
+@media(prefers-reduced-motion:reduce){.promo-cat,.promo-ribbon,.promo-price,.promo-cta{animation:none}}
+@media(max-width:420px){.promo-card{padding:24px 16px 18px}.promo-card h2{font-size:22px}.promo-price{font-size:30px}}
+</style>
+
+<script>
+let promoAutoCloseTimer = null;
+function closePromoPopup(){
+  const popup=document.getElementById("promoPopup");
+  if(popup) popup.classList.remove("show");
+  if(promoAutoCloseTimer) window.clearTimeout(promoAutoCloseTimer);
+  try{sessionStorage.setItem("cookiePromoSeen","yes");}catch(error){}
+}
+function goToOrderFromPromo(){
+  closePromoPopup();
+  const orderSection=document.getElementById("order-section");
+  if(orderSection) orderSection.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function startPromoPopup(){
+  const popup=document.getElementById("promoPopup");
+  if(!popup) return;
+  let alreadySeen=false;
+  try{alreadySeen=sessionStorage.getItem("cookiePromoSeen")==="yes";}catch(error){}
+  if(alreadySeen) return;
+  window.setTimeout(()=>{
+    popup.classList.add("show");
+    // Automatically dismiss the promotion so the website is visible even
+    // if a visitor does not press the close button.
+    promoAutoCloseTimer=window.setTimeout(closePromoPopup,6500);
+  },900);
+  popup.addEventListener("click",(event)=>{
+    if(event.target===popup) closePromoPopup();
+  });
+}
+if(document.readyState==="complete") startPromoPopup();
+else window.addEventListener("load",startPromoPopup,{once:true});
+</script>
 
 <!-- ORDER SUCCESS POPUP -->
 <div id="orderSuccessPopup" class="order-popup-overlay">
   <div class="order-popup">
-    <button class="popup-close" onclick="closeOrderSuccess()">&times;</button>
+
+    <button class="popup-close"
+      onclick="closeOrderSuccess()">&times;</button>
+
     <div class="success-icon">✓</div>
+
     <h2>Order Placed Successfully!</h2>
     <p class="thank-you">Thank you for choosing us! ❤️</p>
+
     <div class="popup-divider"></div>
+
     <h3>Your Order Is Confirmed 🎉</h3>
+
     <p class="popup-message">
       We're delighted to prepare your delicious treats!
       Your order has been received and is now being processed.
     </p>
+
     <div class="payment-box">
       <div class="payment-icon">💰</div>
       <p class="payment-label">PAYMENT ON DELIVERY</p>
@@ -276,13 +365,17 @@
         Simply pay at the time of delivery.
       </p>
     </div>
+
     <p class="closing-message">
       Thank you for shopping with us.
       We truly appreciate your trust! ❤️
     </p>
-    <button class="continue-btn" onclick="closeOrderSuccess()">
+
+    <button class="continue-btn"
+      onclick="closeOrderSuccess()">
       Continue Shopping
     </button>
+
   </div>
 </div>
 
@@ -297,6 +390,7 @@
   align-items: center;
   padding: 15px;
 }
+
 .order-popup {
   background: #fff;
   width: 100%;
@@ -309,10 +403,12 @@
   box-shadow: 0 15px 50px rgba(0,0,0,0.25);
   animation: popupAppear 0.35s ease;
 }
+
 @keyframes popupAppear {
   from { opacity: 0; transform: scale(0.85); }
   to { opacity: 1; transform: scale(1); }
 }
+
 .popup-close {
   position: absolute;
   top: 12px;
@@ -323,6 +419,7 @@
   cursor: pointer;
   color: #777;
 }
+
 .success-icon {
   width: 68px;
   height: 68px;
@@ -336,15 +433,35 @@
   font-weight: bold;
   margin: 0 auto 15px;
 }
+
 .order-popup h2 {
   color: #188b46;
   font-size: 24px;
   margin: 8px 0;
 }
-.thank-you { color: #666; margin-bottom: 20px; }
-.popup-divider { height: 1px; background: #eee; margin: 18px 0; }
-.order-popup h3 { color: #292929; margin: 12px 0; }
-.popup-message { color: #666; font-size: 14px; line-height: 1.6; }
+
+.thank-you {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.popup-divider {
+  height: 1px;
+  background: #eee;
+  margin: 18px 0;
+}
+
+.order-popup h3 {
+  color: #292929;
+  margin: 12px 0;
+}
+
+.popup-message {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 .payment-box {
   background: #f0faf3;
   border: 1px solid #bce8c9;
@@ -352,25 +469,37 @@
   padding: 20px 12px;
   margin: 22px 0;
 }
-.payment-icon { font-size: 30px; }
+
+.payment-icon {
+  font-size: 30px;
+}
+
 .payment-label {
   color: #248b49;
   font-weight: bold;
   font-size: 13px;
   letter-spacing: 1px;
 }
+
 .payment-box h3 {
   color: #188b46;
   font-size: 19px;
   margin: 10px 0;
 }
+
 .payment-box p:last-child {
   color: #555;
   font-size: 13px;
   line-height: 1.5;
   margin-bottom: 0;
 }
-.closing-message { color: #777; font-size: 13px; line-height: 1.5; }
+
+.closing-message {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .continue-btn {
   width: 100%;
   padding: 14px;
@@ -383,18 +512,23 @@
   cursor: pointer;
   margin-top: 12px;
 }
-.continue-btn:hover { background: #116b35; }
+
+.continue-btn:hover {
+  background: #116b35;
+}
 </style>
 
 <script>
 function showOrderSuccess() {
-  document.getElementById("orderSuccessPopup").style.display = "flex";
+  document.getElementById("orderSuccessPopup")
+    .style.display = "flex";
 }
+
 function closeOrderSuccess() {
-  document.getElementById("orderSuccessPopup").style.display = "none";
+  document.getElementById("orderSuccessPopup")
+    .style.display = "none";
 }
 </script>
 
-
-  </div>
-</div>
+</body>
+</html>
