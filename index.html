@@ -1,451 +1,287 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sarawak Black Pepper Chocolate Chip Cookies</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif; max-width: 760px; margin: 0 auto; padding: 18px 14px 100px; background: #fdf6ec; color: #3b2416; line-height: 1.5; }
-    .hero { background: linear-gradient(135deg, #5c3218, #8a4b24); color: #fffaf3; border-radius: 20px; padding: 22px 18px; text-align: center; margin-bottom: 16px; }
-    .hero h1 { margin: 6px 0; font-size: 22px; }
-    .cn-title { font-size: 15px; color: #ffd9a8; font-weight: 600; margin-bottom: 8px; }
-    .tagline { display: inline-block; background: #ffd9a8; color: #4a250e; font-weight: 700; padding: 7px 14px; border-radius: 99px; font-size: 13px; margin-top: 6px; }
-    .card { background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 16px; border: 1px solid #eedbc5; }
-    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .gallery img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; border: 2px solid #f2dfc8; }
-    .photo-label { font-size: 12px; font-weight: 700; color: #7a5843; text-align: center; margin-top: 4px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
-    .chip { background: #f7e8d4; color: #5c3218; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
-    h2 { font-size: 18px; color: #5c3218; margin: 0 0 10px; }
-    .ing-box { background: #fff9f0; border-left: 4px solid #d97724; padding: 10px; border-radius: 8px; font-size: 13px; margin-top: 8px; }
-    .pack-title { font-weight: 700; color: #5c3218; margin: 12px 0 6px; border-bottom: 1px dashed #e5cdb2; padding-bottom: 4px; }
-    .tier { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; margin: 6px 0; background: #fffaf3; border: 1px solid #edd7be; border-radius: 12px; }
-    .badge { display: inline-block; background: #ffe4c4; color: #b54708; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-left: 4px; }
-    .qty { width: 76px; flex: 0 0 76px; padding: 9px 6px; border-radius: 8px; border: 1px solid #d4b89a; text-align: center; font-size: 16px; font-weight: 700; }
-    .total-bar { background: #f7e8d4; border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; gap: 10px; font-size: 20px; font-weight: 800; color: #5c3218; margin: 14px 0; }
-    label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; color: #5c3218; }
-    input[type="text"], textarea { width: 100%; padding: 10px; margin-bottom: 12px; border-radius: 10px; border: 1px solid #d9bfa3; font-size: 15px; background: #fffdf9; }
-    .btn { width: 100%; padding: 14px; border-radius: 12px; border: none; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 6px; }
-    .btn-order { background: #5c3218; color: #fff; }
-    .btn-wechat { background: #07c160; color: #fff; }
-    .btn:disabled { opacity: .65; cursor: wait; }
-    #status { text-align: center; font-weight: 700; font-size: 14px; margin-top: 10px; padding: 8px; border-radius: 8px; }
-    #status.success { color: #166534; background: #dcfce7; }
-    #status.error { color: #991b1b; background: #fee2e2; }
-    .cat-corner { position: fixed; bottom: 14px; right: 14px; z-index: 999; display: flex; flex-direction: column; align-items: flex-end; cursor: pointer; }
-    .cat-bubble { background: #fff; color: #5c3218; border: 2px solid #d97724; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
-    .cat-avatar { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; animation: wave 1.6s ease-in-out infinite; }
-    @keyframes wave { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) translateY(-4px); } }
-    @media (max-width: 420px) { .tier { font-size: 14px; } .badge { margin-left: 2px; } }
-  </style>
-</head>
-<body>
-  <div class="hero">
-    <div style="font-size:12px;">🇲🇾 Flavours of Southeast Asia • Since 2025</div>
-    <h1>Sarawak Black Pepper Chocolate Chip Cookies</h1>
-    <div class="cn-title">砂拉越精品黑胡椒巧克力曲奇</div>
-    <div class="tagline">🍪 Send msg to taste the cookie at your door step!</div>
-  </div>
 
-  <div class="card">
-    <div class="gallery">
-      <div><img src="cookie-front.jpg" alt="Cookie front"><div class="photo-label">Front View</div></div>
-      <div><img src="cookie-back.jpg" alt="Ingredients and nutrition"><div class="photo-label">Ingredients & Nutrition</div></div>
+<!-- CAT-THEMED PROMOTIONAL POPUP -->
+<div id="promoPopup" class="promo-overlay" role="dialog"
+     aria-modal="true" aria-labelledby="promoTitle">
+
+  <div class="promo-card">
+
+    <button class="promo-close" type="button"
+      aria-label="Close promotion"
+      onclick="closePromoPopup()">&times;</button>
+
+    <div class="promo-cat">🐱</div>
+
+    <div class="promo-ribbon">
+      MEOW-VELOUS BUNDLE DEALS!
     </div>
-    <div class="chips">
-      <span class="chip">🧈 Pure Butter (纯黄油)</span>
-      <span class="chip">🌿 Zero Preservatives (不含防腐剂)</span>
-      <span class="chip">🌶️ Sarawak Pepper</span>
-    </div>
-  </div>
 
-  <div class="card">
-    <h2>✨ What Makes It Special?</h2>
-    <p style="font-size:14px; margin:0;">Crafted with world-famous <strong>Sarawak black pepper</strong>, pure creamy butter, roasted almonds, and rich chocolate chips. Sweet chocolate meets a warm aromatic pepper kick!</p>
-    <div class="ing-box">
-      <strong>🧾 Ingredients (成分):</strong> Wheat Flour (小麦粉), Chocolate Chips (巧克力豆), Pure Butter (黄油), Brown Sugar (红糖), Almonds (扁桃仁), Eggs (鸡蛋), Sarawak Black Pepper (砂拉越黑胡椒), Sodium Bicarbonate (碳酸氢钠), Salt (盐).
-    </div>
-  </div>
-
-  <div class="card" id="order-section">
-    <h2>🛒 Choose Your Pack & Bundle Deal</h2>
-    <form id="orderForm">
-      <!-- Replace this with your own Web3Forms access key from your Web3Forms dashboard. -->
-      <input type="hidden" name="access_key" value="5aed9cf4-e351-4f13-b734-4ecbc85375f1">
-      <input type="hidden" name="subject" value="New Sarawak Pepper Cookie Order">
-      <input type="hidden" name="from_name" value="Sarawak Pepper Cookies Website">
-      <input type="hidden" name="Order_Total" id="order_total_input" value="¥0">
-      <input type="hidden" name="Order_Summary" id="order_summary_input" value="">
-
-      <div class="pack-title">🍪 Small Pack — 150g (小包 150g)</div>
-      <div class="tier"><span><strong>1 Pack (1包)</strong> — ¥60</span><input type="number" class="qty" data-label="Small 150g — 1 Pack" data-price="60" name="Small_1Pack" min="0" step="1" value="0"></div>
-      <div class="tier"><span><strong>2 Packs (2包)</strong> — ¥100 <span class="badge">Save ¥20</span></span><input type="number" class="qty" data-label="Small 150g — 2 Packs" data-price="100" name="Small_2Packs" min="0" step="1" value="0"></div>
-      <div class="tier"><span><strong>3 Packs (3包)</strong> — ¥120 <span class="badge">Save ¥60</span></span><input type="number" class="qty" data-label="Small 150g — 3 Packs" data-price="120" name="Small_3Packs" min="0" step="1" value="0"></div>
-      <div class="tier"><span><strong>6 Packs Box (6包)</strong> — ¥200 <span class="badge">Best Value!</span></span><input type="number" class="qty" data-label="Small 150g — 6 Packs" data-price="200" name="Small_6Packs" min="0" step="1" value="0"></div>
-
-      <div class="pack-title">🛍️ Large Pack — 340g (大包 340g)</div>
-      <div class="tier"><span><strong>1 Large Pack (1包)</strong> — ¥90</span><input type="number" class="qty" data-label="Large 340g — 1 Pack" data-price="90" name="Large_1Pack" min="0" step="1" value="0"></div>
-      <div class="tier"><span><strong>2 Large Packs (2包)</strong> — ¥160 <span class="badge">Save ¥20</span></span><input type="number" class="qty" data-label="Large 340g — 2 Packs" data-price="160" name="Large_2Packs" min="0" step="1" value="0"></div>
-      <div class="tier"><span><strong>3 Large Packs (3包)</strong> — ¥230 <span class="badge">Save ¥40</span></span><input type="number" class="qty" data-label="Large 340g — 3 Packs" data-price="230" name="Large_3Packs" min="0" step="1" value="0"></div>
-      <div class="tier"><span><strong>5 Large Packs (5包)</strong> — ¥350 <span class="badge">Save ¥100</span></span><input type="number" class="qty" data-label="Large 340g — 5 Packs" data-price="350" name="Large_5Packs" min="0" step="1" value="0"></div>
-
-      <div class="total-bar"><span>Total Amount:</span><span id="total">¥0</span></div>
-
-      <label for="custName">Your Name</label>
-      <input type="text" id="custName" name="Customer_Name" required placeholder="Alex">
-      <label for="custLoc">Dorm / Campus Drop-off Location</label>
-      <input type="text" id="custLoc" name="Campus_Location" required placeholder="Building 5, Room 204">
-      <label for="custContact">WeChat ID or Phone Number</label>
-      <input type="text" id="custContact" name="Contact_Info" required placeholder="For delivery updates">
-      <label for="custNotes">Delivery Time or Notes</label>
-      <textarea id="custNotes" name="Notes" rows="2" placeholder="Drop off around 7 PM. WeChat Pay / Alipay / Cash."></textarea>
-
-      <button type="submit" class="btn btn-order" id="submitBtn">🍪 Place Order Now</button>
-      <button type="button" class="btn btn-wechat" id="wechatBtn">💬 Copy Order to Send on WeChat</button>
-      <div id="status" role="status" aria-live="polite"></div>
-    </form>
-  </div>
-
-  <div style="text-align:center; font-size:13px; color:#7a5843;">
-    🚚 Fast Campus Dorm Delivery • WeChat Pay / Alipay / Cash<br>
-    <strong>Send msg to taste the cookie at your door step!</strong>
-  </div>
-
-  <div class="cat-corner" onclick="document.getElementById('order-section').scrollIntoView({behavior:'smooth'})">
-    <div class="cat-bubble">👋 Try a cookie!</div>
-    <img src="cat-mascot.jpg" alt="Baker Cat" class="cat-avatar">
-  </div>
-
-  <script>
-    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-    const MY_WECHAT_ID = "";
-
-    const form = document.getElementById("orderForm");
-    const quantityInputs = document.querySelectorAll(".qty");
-    const totalDisplay = document.getElementById("total");
-    const totalInput = document.getElementById("order_total_input");
-    const summaryInput = document.getElementById("order_summary_input");
-    const statusBox = document.getElementById("status");
-    const submitBtn = document.getElementById("submitBtn");
-
-    function getOrder() {
-      let total = 0;
-      const lines = [];
-
-      quantityInputs.forEach((input) => {
-        const quantity = Math.max(0, Math.floor(Number(input.value) || 0));
-        const price = Number(input.dataset.price) || 0;
-        input.value = quantity;
-
-        if (quantity > 0) {
-          total += quantity * price;
-          lines.push(`${input.dataset.label}: ${quantity} × ¥${price} = ¥${quantity * price}`);
-        }
-      });
-
-      return { total, lines };
-    }
-
-    function calcTotal() {
-      const order = getOrder();
-      totalDisplay.textContent = `¥${order.total}`;
-      totalInput.value = `¥${order.total}`;
-      summaryInput.value = order.lines.join("\n") || "No products selected";
-      return order;
-    }
-
-    quantityInputs.forEach((input) => {
-      input.addEventListener("input", calcTotal);
-      input.addEventListener("change", calcTotal);
-    });
-
-    function showStatus(message, type) {
-      statusBox.textContent = message;
-      statusBox.className = type || "";
-    }
-
-    function validateOrder() {
-      const order = calcTotal();
-      if (order.total <= 0) {
-        showStatus("Please select at least one cookie pack before placing your order.", "error");
-        return false;
-      }
-      if (!form.reportValidity()) return false;
-
-      const key = form.querySelector('[name="access_key"]').value.trim();
-      if (!key || key === "PASTE_YOUR_WEB3FORMS_ACCESS_KEY_HERE") {
-        showStatus("Email setup is incomplete: add your Web3Forms access key in the HTML first.", "error");
-        return false;
-      }
-      return true;
-    }
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (!validateOrder()) return;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Sending order...";
-      showStatus("Submitting your order securely…", "");
-
-      try {
-        calcTotal();
-        const formData = new FormData(form);
-        const response = await fetch(WEB3FORMS_ENDPOINT, {
-          method: "POST",
-          body: formData,
-          headers: { "Accept": "application/json" }
-        });
-
-        const result = await response.json();
-        if (!response.ok || !result.success) {
-          throw new Error(result.message || `Request failed (${response.status})`);
-        }
-
-        showStatus("Thank you! Your order has been submitted successfully.", "success");
-        showOrderSuccess();
-        form.reset();
-        calcTotal();
-      } catch (error) {
-        console.error("Order submission error:", error);
-        showStatus(`Order could not be sent. ${error.message || "Please try again or contact us on WeChat."}`, "error");
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "🍪 Place Order Now";
-      }
-    });
-
-    document.getElementById("wechatBtn").addEventListener("click", async () => {
-      const order = calcTotal();
-      if (order.total <= 0) {
-        showStatus("Please select at least one cookie pack first.", "error");
-        return;
-      }
-
-      const name = document.getElementById("custName").value.trim();
-      const location = document.getElementById("custLoc").value.trim();
-      const contact = document.getElementById("custContact").value.trim();
-      const notes = document.getElementById("custNotes").value.trim();
-
-      const message = [
-        "🍪 NEW COOKIE ORDER",
-        `Name: ${name || "Not entered"}`,
-        `Drop-off: ${location || "Not entered"}`,
-        `Contact: ${contact || "Not entered"}`,
-        "",
-        "Order:",
-        ...order.lines,
-        `TOTAL: ¥${order.total}`,
-        `Notes: ${notes || "None"}`,
-        `WeChat: ${MY_WECHAT_ID}`
-      ].join("\n");
-
-      try {
-        await navigator.clipboard.writeText(message);
-        showStatus("Order copied! Open WeChat and paste the message to send it.", "success");
-      } catch (error) {
-        showStatus("Clipboard access was blocked. Please use Place Order Now or copy the order details manually.", "error");
-      }
-    });
-
-    calcTotal();
-  </script>
-</body>
-</html>
-
-
-<!-- ORDER SUCCESS POPUP -->
-<div id="orderSuccessPopup" class="order-popup-overlay">
-  <div class="order-popup">
-
-    <button class="popup-close"
-      onclick="closeOrderSuccess()">&times;</button>
-
-    <div class="success-icon">✓</div>
-
-    <h2>Order Placed Successfully!</h2>
-    <p class="thank-you">Thank you for choosing us! ❤️</p>
-
-    <div class="popup-divider"></div>
-
-    <h3>Your Order Is Confirmed 🎉</h3>
-
-    <p class="popup-message">
-      We're delighted to prepare your delicious treats!
-      Your order has been received and is now being processed.
+    <p class="promo-kicker">
+      🇲🇾 A LITTLE TASTE OF SOUTHEAST ASIA
     </p>
 
-    <div class="payment-box">
-      <div class="payment-icon">💰</div>
-      <p class="payment-label">PAYMENT ON DELIVERY</p>
-      <h3>PAY WHEN YOU RECEIVE IT</h3>
-      <p>
-        No advance payment required.
-        Simply pay at the time of delivery.
-      </p>
-    </div>
+    <h2 id="promoTitle">
+      BIG FLAVOUR. PAW-SOME SAVINGS!
+    </h2>
 
-    <p class="closing-message">
-      Thank you for shopping with us.
-      We truly appreciate your trust! ❤️
+    <p class="promo-copy">
+      Craving something special? Taste the bold aroma
+      of authentic <strong>Sarawak black pepper</strong>
+      with rich chocolate chips and buttery goodness.
     </p>
 
-    <button class="continue-btn"
-      onclick="closeOrderSuccess()">
-      Continue Shopping
+    <div class="promo-offer">
+      <span class="promo-offer-small">
+        SPECIAL BUNDLE OFFER
+      </span>
+
+      <strong>4 SMALL PACKS</strong>
+
+      <span class="promo-price">ONLY ¥100</span>
+
+      <span class="promo-note">
+        More to share. More to love!
+      </span>
+    </div>
+
+    <p class="promo-urgency">
+      🔥 Grab your deal and treat your taste buds today!
+    </p>
+
+    <button class="promo-cta" type="button"
+      onclick="goToOrderFromPromo()">
+      🍪 GET YOUR COOKIES — ORDER NOW!
     </button>
+
+    <p class="promo-foot">
+      Fresh flavour • Sarawak pepper • Delivered to your campus
+    </p>
 
   </div>
 </div>
 
 <style>
-.order-popup-overlay {
+.promo-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.65);
-  z-index: 99999;
-  justify-content: center;
+  z-index: 100000;
+  background: rgba(35,17,7,.78);
+  padding: 18px;
   align-items: center;
-  padding: 15px;
+  justify-content: center;
 }
 
-.order-popup {
-  background: #fff;
+.promo-overlay.show {
+  display: flex;
+}
+
+.promo-card {
+  position: relative;
   width: 100%;
   max-width: 430px;
-  padding: 30px 24px;
-  border-radius: 22px;
+  max-height: 92vh;
+  overflow-y: auto;
   text-align: center;
-  position: relative;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 15px 50px rgba(0,0,0,0.25);
-  animation: popupAppear 0.35s ease;
+  padding: 27px 22px 22px;
+  border-radius: 25px;
+  color: #4a250e;
+  border: 4px solid #ffc56f;
+  background: radial-gradient(circle at top,
+    #fff7e8 0%, #ffe2b7 55%, #fffaf2 100%);
+  box-shadow: 0 18px 60px rgba(0,0,0,.45);
+  animation: promoPop .55s ease;
 }
 
-@keyframes popupAppear {
-  from { opacity: 0; transform: scale(0.85); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.popup-close {
+.promo-close {
   position: absolute;
-  top: 12px;
-  right: 17px;
-  border: none;
-  background: none;
-  font-size: 28px;
-  cursor: pointer;
-  color: #777;
-}
-
-.success-icon {
-  width: 68px;
-  height: 68px;
-  background: #e5f8eb;
-  color: #20a653;
+  top: 8px;
+  right: 13px;
+  border: 0;
+  background: #fff;
+  color: #6b3a1d;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 38px;
-  font-weight: bold;
-  margin: 0 auto 15px;
-}
-
-.order-popup h2 {
-  color: #188b46;
-  font-size: 24px;
-  margin: 8px 0;
-}
-
-.thank-you {
-  color: #666;
-  margin-bottom: 20px;
-}
-
-.popup-divider {
-  height: 1px;
-  background: #eee;
-  margin: 18px 0;
-}
-
-.order-popup h3 {
-  color: #292929;
-  margin: 12px 0;
-}
-
-.popup-message {
-  color: #666;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.payment-box {
-  background: #f0faf3;
-  border: 1px solid #bce8c9;
-  border-radius: 15px;
-  padding: 20px 12px;
-  margin: 22px 0;
-}
-
-.payment-icon {
-  font-size: 30px;
-}
-
-.payment-label {
-  color: #248b49;
-  font-weight: bold;
-  font-size: 13px;
-  letter-spacing: 1px;
-}
-
-.payment-box h3 {
-  color: #188b46;
-  font-size: 19px;
-  margin: 10px 0;
-}
-
-.payment-box p:last-child {
-  color: #555;
-  font-size: 13px;
-  line-height: 1.5;
-  margin-bottom: 0;
-}
-
-.closing-message {
-  color: #777;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.continue-btn {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 10px;
-  background: #188b46;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
+  font-size: 25px;
   cursor: pointer;
-  margin-top: 12px;
 }
 
-.continue-btn:hover {
-  background: #116b35;
+.promo-cat {
+  font-size: 55px;
+  display: inline-block;
+  animation: promoCatBounce 1.2s infinite;
+}
+
+.promo-ribbon {
+  display: inline-block;
+  margin: 8px auto 12px;
+  padding: 7px 15px;
+  color: #fff;
+  background: linear-gradient(90deg,
+    #b54708, #e87918, #b54708);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 900;
+  animation: promoPulse 1.5s infinite;
+}
+
+.promo-kicker {
+  color: #8b4a20;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.promo-card h2 {
+  color: #642f12;
+  font-size: 25px;
+  line-height: 1.15;
+  margin: 7px 0 10px;
+  text-shadow: 1px 2px 0 #ffcf8d;
+}
+
+.promo-copy {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.promo-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 10px;
+  border: 2px dashed #c45b19;
+  border-radius: 16px;
+  background: #fffaf1;
+}
+
+.promo-offer-small {
+  font-size: 10px;
+  font-weight: 900;
+  color: #a64b13;
+}
+
+.promo-offer strong {
+  font-size: 18px;
+}
+
+.promo-price {
+  color: #c13c12;
+  font-size: 34px;
+  font-weight: 1000;
+  animation: promoPriceFlash 1.1s infinite;
+}
+
+.promo-note {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.promo-urgency {
+  margin: 13px 0 10px;
+  font-size: 13px;
+  font-weight: 900;
+  color: #9e3412;
+}
+
+.promo-cta {
+  width: 100%;
+  border: 0;
+  border-radius: 13px;
+  padding: 15px 12px;
+  color: #fff;
+  background: linear-gradient(135deg,
+    #713612, #b94e13, #713612);
+  box-shadow: 0 5px 0 #55260d;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  animation: promoCtaGlow 1.6s infinite;
+}
+
+.promo-foot {
+  margin-top: 13px;
+  font-size: 10px;
+  color: #80583a;
+  font-weight: 700;
+}
+
+@keyframes promoPop {
+  from {
+    opacity: 0;
+    transform: scale(.78) translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes promoPulse {
+  50% { transform: scale(1.06); }
+}
+
+@keyframes promoCatBounce {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-7px) rotate(5deg); }
+}
+
+@keyframes promoPriceFlash {
+  50% { opacity: .72; transform: scale(1.06); }
+}
+
+@keyframes promoCtaGlow {
+  50% {
+    box-shadow: 0 5px 0 #55260d,
+                0 0 18px rgba(255,150,40,.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-cat, .promo-ribbon,
+  .promo-price, .promo-cta {
+    animation: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .promo-card {
+    padding: 24px 16px 18px;
+  }
 }
 </style>
 
 <script>
-function showOrderSuccess() {
-  document.getElementById("orderSuccessPopup")
-    .style.display = "flex";
+function closePromoPopup() {
+  const popup = document.getElementById("promoPopup");
+
+  if (popup) popup.classList.remove("show");
+
+  try {
+    sessionStorage.setItem("cookiePromoSeen", "yes");
+  } catch (error) {}
 }
 
-function closeOrderSuccess() {
-  document.getElementById("orderSuccessPopup")
-    .style.display = "none";
+function goToOrderFromPromo() {
+  closePromoPopup();
+
+  document.getElementById("order-section")
+    .scrollIntoView({ behavior: "smooth" });
 }
+
+window.addEventListener("load", () => {
+  let alreadySeen = false;
+
+  try {
+    alreadySeen =
+      sessionStorage.getItem("cookiePromoSeen") === "yes";
+  } catch (error) {}
+
+  if (!alreadySeen) {
+    window.setTimeout(() => {
+      const popup = document.getElementById("promoPopup");
+
+      if (popup) popup.classList.add("show");
+    }, 1200);
+  }
+});
 </script>
